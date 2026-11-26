@@ -1,0 +1,403 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #080d19;
+    --panel: #10192b;
+    --panel-light: #14213a;
+    --border: rgba(148, 177, 220, 0.15);
+    --text: #f3f7ff;
+    --muted: #92a2bd;
+    --cyan: #52e4f5;
+    --purple: #a78bfa;
+    --green: #63e6be;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 10% 0%, #142b49 0%, transparent 38%),
+        radial-gradient(ellipse at 95% 20%, #20183f 0%, transparent 32%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 7%;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8, 13, 25, 0.76);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid rgba(82, 228, 245, 0.3);
+    border-radius: 15px;
+    background: linear-gradient(
+        145deg,
+        rgba(82, 228, 245, 0.12),
+        rgba(48, 100, 74, 0.12)
+    );
+    box-shadow: 0 0 28px rgba(82, 228, 245, 0.12);
+}
+
+.brand-icon svg {
+    width: 37px;
+    height: 37px;
+}
+
+
+header h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.header-label {
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+main {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.intro h2 {
+    margin: 8px 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.intro h2 span {
+    color: var(--cyan);
+}
+
+.intro > p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 20px;
+}
+
+.status-card {
+    min-width: 0;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(20, 33, 58, 0.94),
+        rgba(13, 21, 37, 0.96)
+    );
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.status-card:hover {
+    border-color: rgba(82, 228, 245, 0.35);
+    transform: translateY(-2px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-card h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+}
+
+.card-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(82, 228, 245, 0.09);
+    color: var(--cyan);
+    font-size: 20px;
+}
+
+.status {
+    display: inline-block;
+    margin: 22px 0 12px;
+    padding: 7px 12px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 30px;
+    background: rgba(167, 139, 250, 0.1);
+    color: #c4b5fd;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.metric-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.metric {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(5, 11, 22, 0.35);
+}
+
+.metric-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metric-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.metric-note {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.map-card {
+    grid-column: 1 / -1;
+}
+
+.map-placeholder {
+    display: flex;
+    min-height: 300px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 22px;
+    padding: 25px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px dashed rgba(82, 228, 245, 0.32);
+    border-radius: 16px;
+    background:
+        linear-gradient(rgba(82, 228, 245, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(82, 228, 245, 0.035) 1px, transparent 1px),
+        #0b1425;
+    background-size: 28px 28px;
+}
+
+.map-content {
+    max-width: 420px;
+}
+
+.map-symbol {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 16px;
+    border: 1px solid rgba(82, 228, 245, 0.25);
+    border-radius: 22px;
+    background: rgba(82, 228, 245, 0.08);
+    color: var(--cyan);
+    font-size: 30px;
+}
+
+.map-content h3 {
+    margin: 0 0 8px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.map-content p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+@media (max-width: 720px) {
+    header {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    main {
+        padding: 32px 16px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-card {
+        grid-column: auto;
+    }
+
+    .status-card {
+        padding: 20px;
+    }
+
+    .map-placeholder {
+        min-height: 240px;
+    }
+}
+
+#map {
+    width: 100%;
+    height: 350px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(82, 228, 245, 0.25);
+    z-index: 1;
+}
+
+#locationBtn {
+    background: #6f1838;
+    color: #ffffff;
+    border: 1px solid #a33b61;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background 0.2s ease;
+}
+
+#locationBtn:hover {
+    background: #8b2349;
+}
+
+#locationBtn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* Map controls */
+.map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* Match both buttons with NETSENSE burgundy theme */
+#locationBtn,
+#notificationBtn {
+    background: #6f1838;
+    color: #ffffff;
+    border: 1px solid #a33b61;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#locationBtn:hover,
+#notificationBtn:hover {
+    background: #8b2349;
+    transform: translateY(-1px);
+}
+
+#locationBtn:disabled,
+#notificationBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Connectivity alert panel */
+#alertPanel {
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(163, 59, 97, 0.5);
+    border-radius: 12px;
+    background: rgba(111, 24, 56, 0.15);
+    color: #f3f7ff;
+}
+
+#alertPanel p {
+    margin: 5px 0 0;
+    color: #92a2bd;
+    font-size: 13px;
+}
+
+
+
